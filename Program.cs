@@ -1,7 +1,4 @@
-﻿// See https://aka.ms/new-console-template for more information
-// Console.WriteLine("Hello, World!");
-
-int deathCount = 0;
+﻿int deathCount = 0;
 int playerHealth = 100;
 void DeathLoop()
 {
