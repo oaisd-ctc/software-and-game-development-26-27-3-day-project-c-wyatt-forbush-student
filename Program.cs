@@ -178,18 +178,18 @@ foreach (var item in InventoryOfItems.Items)
         if (item.Key == 6)
         {
             flaskLiquid = liquids[rng.Next(liquids.Length)];
+           
         }
     }
 }
-
-Console.WriteLine(found.Count > 0
-    ? $"You found: {string.Join(", ", found)}"
-    : "You found nothing.");
-
 if (flaskLiquid != null)
 {
     Console.WriteLine($"{flaskLiquid}.");
 }
+ if (flaskLiquid == liquids[1])
+            {
+                Console.WriteLine($"You've been poisoned, you have {4} rooms remaining.");
+            }
     static class InventoryOfItems
 {
     public record Item( double FindChance, string Title);
