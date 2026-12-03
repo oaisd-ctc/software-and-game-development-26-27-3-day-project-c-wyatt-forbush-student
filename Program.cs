@@ -5,40 +5,45 @@ int deathCount = 0;
 int playerHealth = 100;
 void DeathLoop()
 {
-    for(int health = playerHealth; health > 0;)
+    for(int health = playerHealth; playerHealth > 0;)
     {
-        Console.WriteLine("Die?, 1 for yes, 2 for no");
-        int playerChoice = int.Parse(Console.ReadLine());
+        Console.WriteLine("You have died");
+        /*int playerChoice = int.Parse(Console.ReadLine());
         if(playerChoice == 1)
-        {
+        {*/
             Death();
-            int proceed = int.Parse(Console.ReadLine());
-            if(proceed == 1)
-            {
-                DeathLoop();
-            }
-            else
-            {
-                health = 0;
-
-            }
-        }
+        //}
     }
 }
 void Death()
 {
-    playerHealth = 0;
     deathCount++;
     Console.WriteLine("You have died " + deathCount + " times.");
-    Console.WriteLine("Press 1 to continue."); 
+    Console.WriteLine("Press 1 to continue.");
+    int proceed = int.Parse(Console.ReadLine());
+            if(proceed == 1)
+            {
+                Room1();
+            }
+            else
+            {
+                playerHealth = 0;
+            } 
 }
 DeathLoop();
+
+
+if (deathCount == 0)
+{
+    Room1();
+}
+
 
 void Room1()
 {
 Console.WriteLine("You wake up inside an abandoned temple");
 Console.WriteLine("Ahead of you is a door to a dark room");
-Console.WriteLine("There is a wooden box beside you. open it? (y to open, n to ignore)");
+Console.WriteLine("There is a wooden box beside you. open it? (y/n)");
 string openBox = Console.ReadLine();
 if (openBox == "y")
     {
@@ -53,59 +58,102 @@ else
 
 await Task.Delay(2000);
 
+Room2();
 void Room2()
 {
     Console.WriteLine("You walk into the dark room ahead and fall into a pit");
-//if you have no oil lamp you fall into pit but if you have oil lamp, below happens
+//if you have no oil lamp you fall into pit and DeathLoop() is called but if you have oil lamp, below happens
     Console.WriteLine("You find a key and avoid the pit");
-    Console.WriteLine("(Press any key to unlock the door infront of you)");
+    Console.WriteLine("(Enter any key to unlock the door infront of you)");
     Console.ReadLine();
-}
-
-await Task.Delay(2000);
-
-void Room3()
-{
-    Console.WriteLine("There is something in this room, you investigate");
-    Console.WriteLine("You found a crowbar");
     Console.WriteLine("You move on to the next room");
 }
 
 await Task.Delay(2000);
 
+Room3();
+void Room3()
+{
+    Console.WriteLine("There is something in this room, you investigate and find a crowbar");
+    Console.WriteLine("(Enter any key to use the crowbar on the door)");
+    Console.ReadLine();
+    Console.WriteLine("You move on to the next room");
+}
+
+await Task.Delay(2000);
+
+Room4();
 void Room4()
 {
-    //If (weighted dumbell true)
+    //If if you get a dumbell (25% chance)
     Console.WriteLine("You found a weighted dumbell");
+    Console.WriteLine("(Enter any key to move on)");
+    Console.ReadLine();
+    Console.WriteLine("You move on to the next room");
 }
 
 await Task.Delay(2000);
 
+Room5();
 void Room5()
 {
-    //If (code papper true)
+    //If you get a code (25% chance)
     Console.WriteLine("You found a code paper");
+    Console.WriteLine("(Enter any key to move on)");
+    Console.ReadLine();
+    Console.WriteLine("You move on to the next room");
 }
 
 await Task.Delay(2000);
 
+Room6();
 void Room6()
 {
     Console.WriteLine("You found a flask, you smell it");
     //If it is water, no scent
-    //
+    //If it is poison, it smells like cinnimon
+    //If it is lighter fluid, it smells like sulfur
+    Console.WriteLine("Drink the liquid? (y/n)");
+    string drink = Console.ReadLine();
+    if (drink == "y")
+    {
+        //poison and lighter fluid starts DeathLoop(), water does nothing
+    }
+    else
+    {
+        Console.WriteLine("You decide not to drink and move on");
+    }
+    Console.WriteLine("(Enter any key to move on)");
+    Console.ReadLine();
+    Console.WriteLine("You move on to the next room");
 }
 
 await Task.Delay(2000);
 
+Room7();
 void Room7()
 {
-    
+    //If hatchet spawns (25% chance)
+    Console.WriteLine("You found a hatchet");
 }
 
 await Task.Delay(2000);
 
+Room8();
 void Room8()
 {
-    
+    Console.WriteLine("There is a lion blocking the way");
+    Console.WriteLine("Do you fight? (y/n)");
+    string fight = Console.ReadLine();
+    if (fight == "n")
+    {
+        Console.WriteLine("THE LION GOT YOU!!!!");
+        //DeathLoop();
+    }
+else
+    {
+        Console.WriteLine("How do you fight the lion?");
+        //you try three options, burn, chop, or distract
+        //these require their respective items, if you have none of these and you chose an option DeathLoop()
+    }
 }
