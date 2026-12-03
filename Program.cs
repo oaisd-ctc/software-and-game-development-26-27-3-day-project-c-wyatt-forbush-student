@@ -30,10 +30,10 @@ void Death()
 DeathLoop();
 void room()
 {
-=======
 Random rng = new Random();
 List<string> found = new();
 string? flaskLiquid = null;
+
 
 string[] liquids =
 {
@@ -62,6 +62,7 @@ Console.WriteLine(found.Count > 0
 if (flaskLiquid != null)
 {
     Console.WriteLine($"{flaskLiquid}.");
+}
 }
     static class InventoryOfItems
 {
