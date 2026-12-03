@@ -19,7 +19,7 @@ void DeathLoop()
             }
             else
             {
-                break;
+                health = 0;
 
             }
         }
@@ -32,7 +32,7 @@ void Death()
     Console.WriteLine("You have died " + deathCount + " times.");
     Console.WriteLine("Press 1 to continue."); 
 }
-
+DeathLoop();
 
 void Room1()
 {
@@ -51,30 +51,61 @@ else
     }
 }
 
+await Task.Delay(2000);
+
 void Room2()
 {
     Console.WriteLine("You walk into the dark room ahead and fall into a pit");
 //if you have no oil lamp you fall into pit but if you have oil lamp, below happens
     Console.WriteLine("You find a key and avoid the pit");
-    Console.WriteLine("You use the key to unlock the door to the next room");
+    Console.WriteLine("(Press any key to unlock the door infront of you)");
+    Console.ReadLine();
 }
+
+await Task.Delay(2000);
 
 void Room3()
 {
+    Console.WriteLine("There is something in this room, you investigate");
+    Console.WriteLine("You found a crowbar");
     Console.WriteLine("You move on to the next room");
 }
 
+await Task.Delay(2000);
+
 void Room4()
-{}
+{
+    //If (weighted dumbell true)
+    Console.WriteLine("You found a weighted dumbell");
+}
+
+await Task.Delay(2000);
 
 void Room5()
-{}
+{
+    //If (code papper true)
+    Console.WriteLine("You found a code paper");
+}
+
+await Task.Delay(2000);
 
 void Room6()
-{}
+{
+    Console.WriteLine("You found a flask, you smell it");
+    //If it is water, no scent
+    //
+}
+
+await Task.Delay(2000);
 
 void Room7()
-{}
+{
+    
+}
+
+await Task.Delay(2000);
 
 void Room8()
-{}
+{
+    
+}
