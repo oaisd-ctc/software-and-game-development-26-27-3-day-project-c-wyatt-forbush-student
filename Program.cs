@@ -156,4 +156,4 @@ else
         //you try three options, burn, chop, or distract
         //these require their respective items, if you have none of these and you chose an option DeathLoop()
     }
-}
+} 
