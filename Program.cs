@@ -48,6 +48,7 @@ while (keepPlaying)
         Console.WriteLine(
             "You escaped with the idol! You keep it on the shelf above your bed, the idol's curse laying dormant."
         );
+        break;
     }
     else if (playerHealth > 0 && poisonRooms > 0)
     {
@@ -298,10 +299,10 @@ static class InventoryOfItems
         [1] = new(1, "an oil lamp that's very low on fuel"),
         [2] = new(1, "a small silver key"),
         [3] = new(1, "a rusty crowbar"),
-        [4] = new(0.25, "a small, 20kg dumbell"),
+        [4] = new(1, "a small, 20kg dumbell"),
         [5] = new(0.35, "A paper, it reads 'VII IX IV III'"),
         [6] = new(1, "an old flask with an unknown liquid inside"),
-        [7] = new(0.36, "a small hatchet"),
+        [7] = new(1, "a small hatchet"),
         [8] = new(0.33, "a satchel filled with cured meats"),
         [9] = new(1, "A golden idol, the prize in which you came here for in the first place"),
     };
