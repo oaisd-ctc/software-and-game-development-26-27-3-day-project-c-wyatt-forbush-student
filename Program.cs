@@ -102,7 +102,7 @@ void Room1()
     Console.WriteLine("You wake up inside an abandoned temple");
     Console.WriteLine("Ahead of you is a door to a dark room");
     Console.WriteLine("There is a wooden box beside you. open it? (y/n)");
-    string openBox = Console.ReadLine();
+    string? openBox = Console.ReadLine();
     if (openBox == "y")
     {
         Console.WriteLine($"You rummage through the box, and you find {Name(1)}.");
@@ -175,7 +175,7 @@ void Room6()
     Console.WriteLine($"You found {Name(6)}, you smell it");
     Console.WriteLine($"{flaskLiquid}.");
     Console.WriteLine("Drink the liquid? (y/n)");
-    string drink = Console.ReadLine();
+    string? drink = Console.ReadLine();
     if (drink == "y")
     {
         if (flaskLiquid == liquids[1] || flaskLiquid == liquids[2])
@@ -208,14 +208,14 @@ void Room7()
         Console.WriteLine(
             "You spot a small lockbox in the corner of the room, maybe that's what the paper is for? Investigate y) Yes, N) No"
         );
-        string investigate = Console.ReadLine();
+        string? investigate = Console.ReadLine();
         if (investigate == "y")
         {
             Console.WriteLine(
                 "You approach the lockbox and notice it has a small 4 digit padlock. The paper reads VII IX IV III"
             );
             Console.WriteLine("Enter the 4 digit code:");
-            string codeInput = Console.ReadLine();
+            string? codeInput = Console.ReadLine();
             if (codeInput != "7943")
             {
                 Console.WriteLine("The lock doesn't budge. You decide to move on.");
@@ -242,7 +242,7 @@ void Room8()
 {
     Console.WriteLine("There is a lion blocking the way");
     Console.WriteLine("Do you fight? (y/n)");
-    string fight = Console.ReadLine();
+    string? fight = Console.ReadLine();
     if (fight == "n")
     {
         Console.WriteLine("THE LION GOT YOU!!!!");
@@ -252,7 +252,7 @@ void Room8()
     {
         Console.WriteLine("How do you fight the lion?");
         Console.WriteLine("1) Burn 2) Chop 3) Distract");
-        string how = Console.ReadLine();
+        string? how = Console.ReadLine();
         if (
             (how == "1" && PlayerHas(1))
             || (how == "2" && PlayerHas(7))
@@ -268,7 +268,7 @@ void Room8()
                 Console.WriteLine(
                     $"You place the weight and a wall opens, you find {Name(9)}.. Take it? Y) Yes N) No"
                 );
-                string takeTheIdol = Console.ReadLine();
+                string? takeTheIdol = Console.ReadLine();
                 if (takeTheIdol.ToUpper() == "Y")
                 {
                     Console.WriteLine(
